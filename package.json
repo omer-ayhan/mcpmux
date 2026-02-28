@@ -1,0 +1,53 @@
+{
+  "name": "mcpmux",
+  "version": "0.1.0",
+  "description": "Dynamic MCP multiplexer — one gateway, many upstream MCP servers. Reduces tool-schema token usage by ~97% via two-stage discovery.",
+  "type": "module",
+  "bin": {
+    "mcpmux": "dist/cli.js"
+  },
+  "files": [
+    "dist/*.js",
+    "dist/*.d.ts",
+    "gateway.config.example.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/scoring.test.js",
+    "start": "node dist/cli.js",
+    "dev": "tsx src/cli.ts",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build",
+    "dev:mock-upstream": "tsx src/test/mock-upstream.ts",
+    "smoke": "npm run build && node dist/test/smoke-client.js",
+    "measure-savings": "npm run build && node dist/test/measure-savings.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "codex",
+    "tool-routing",
+    "token-efficiency",
+    "gateway",
+    "multiplexer",
+    "ai-tools"
+  ],
+  "license": "MIT",
+  "author": "Omer Ayhan",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.4",
+    "js-tiktoken": "^1.0.21",
+    "yaml": "^2.8.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "tsx": "^4.20.5",
+    "typescript": "^5.9.2"
+  }
+}

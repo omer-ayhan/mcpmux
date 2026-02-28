@@ -1,0 +1,25 @@
+{
+  "name": "mcpmux",
+  "version": "0.1.0",
+  "routing": {
+    "topN": 5,
+    "minimumScore": 0.2,
+    "allowHighRisk": false,
+    "cacheTtlMs": 2700000
+  },
+  "servers": [
+    {
+      "id": "jira",
+      "command": "npx",
+      "args": ["-y", "mcp-remote@latest", "https://mcp.atlassian.com/v1/mcp"],
+      "defaultDomain": "atlassian",
+      "excludeTools": ["delete", "remove"]
+    },
+    {
+      "id": "firebase",
+      "command": "npx",
+      "args": ["mcp"],
+      "defaultDomain": "firebase"
+    }
+  ]
+}

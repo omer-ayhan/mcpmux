@@ -1,0 +1,13 @@
+{
+  "servers": [
+    {
+      "id": "mock",
+      "command": "node",
+      "args": ["dist/test/mock-upstream.js"],
+      "env": {
+        "MOCK_TOOL_COUNT": "120"
+      },
+      "defaultDomain": "general"
+    }
+  ]
+}

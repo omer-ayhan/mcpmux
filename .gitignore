@@ -1,0 +1,13 @@
+node_modules
+dist
+
+gateway.config.json
+
+# logs
+*.log
+
+# OS
+.DS_Store
+
+# cursor (local only)
+.cursor/
