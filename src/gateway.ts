@@ -119,8 +119,7 @@ export async function createGateway(config: GatewayConfig): Promise<{
 
       try {
         const result = await pool.callTool(toolId, args ?? {});
-        state.successByToolId[toolId] =
-          (state.successByToolId[toolId] ?? 0) + 1;
+        state.successByToolId[toolId] = (state.successByToolId[toolId] ?? 0) + 1;
 
         return toTextResult({
           ok: true,
@@ -130,8 +129,7 @@ export async function createGateway(config: GatewayConfig): Promise<{
           result,
         });
       } catch (error) {
-        state.failureByToolId[toolId] =
-          (state.failureByToolId[toolId] ?? 0) + 1;
+        state.failureByToolId[toolId] = (state.failureByToolId[toolId] ?? 0) + 1;
 
         const message = error instanceof Error ? error.message : String(error);
         return toTextResult({
@@ -148,8 +146,7 @@ export async function createGateway(config: GatewayConfig): Promise<{
   mcp.registerTool(
     'refresh_tool_catalog',
     {
-      description:
-        'Reload upstream tool list. Use after upstream server config changes.',
+      description: 'Reload upstream tool list. Use after upstream server config changes.',
       inputSchema: {},
     },
     async () => {
@@ -169,10 +166,7 @@ export async function createGateway(config: GatewayConfig): Promise<{
     },
     async () => {
       const attempts = [
-        ...new Set([
-          ...Object.keys(state.successByToolId),
-          ...Object.keys(state.failureByToolId),
-        ]),
+        ...new Set([...Object.keys(state.successByToolId), ...Object.keys(state.failureByToolId)]),
       ];
       const perTool = attempts.map((toolId) => {
         const success = state.successByToolId[toolId] ?? 0;

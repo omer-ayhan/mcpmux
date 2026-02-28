@@ -1,6 +1,5 @@
 #!/usr/bin/env node
 
-/* eslint-disable no-console */
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { getEncoding } from 'js-tiktoken';
@@ -63,8 +62,7 @@ async function main(): Promise<void> {
   const baselineTokens = enc.encode(baselinePayload).length;
   const stagedTokens = enc.encode(stagedPayload).length;
   const savedTokens = baselineTokens - stagedTokens;
-  const savedPct =
-    baselineTokens > 0 ? (savedTokens / baselineTokens) * 100 : 0;
+  const savedPct = baselineTokens > 0 ? (savedTokens / baselineTokens) * 100 : 0;
 
   console.log(
     JSON.stringify(

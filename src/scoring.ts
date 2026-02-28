@@ -50,10 +50,7 @@ export function tokenize(input: string): string[] {
     .filter((token) => token.length > 0 && !STOPWORDS.has(token));
 }
 
-function inferRisk(
-  toolName: string,
-  description?: string,
-): 'low' | 'medium' | 'high' {
+function inferRisk(toolName: string, description?: string): 'low' | 'medium' | 'high' {
   const text = `${toolName} ${description ?? ''}`.toLowerCase();
   if (
     text.includes('delete') ||
@@ -66,11 +63,7 @@ function inferRisk(
     return 'high';
   }
 
-  if (
-    text.includes('create') ||
-    text.includes('write') ||
-    text.includes('set')
-  ) {
+  if (text.includes('create') || text.includes('write') || text.includes('set')) {
     return 'medium';
   }
 
@@ -147,9 +140,7 @@ function getDomainTokens(domain: string, serverId: string): Set<string> {
   return new Set([...tokenize(normalized), ...tokenize(serverId)]);
 }
 
-function buildDomainSignals(
-  tools: Array<{ id: string; tool: ToolMetadata }>,
-): DomainSignal[] {
+function buildDomainSignals(tools: Array<{ id: string; tool: ToolMetadata }>): DomainSignal[] {
   const byDomain = new Map<string, DomainSignal>();
 
   for (const { id, tool } of tools) {
@@ -176,21 +167,12 @@ function buildDomainSignals(
   return [...byDomain.values()];
 }
 
-function inferIntentDomain(
-  queryTokens: Set<string>,
-  signals: DomainSignal[],
-): string | undefined {
+function inferIntentDomain(queryTokens: Set<string>, signals: DomainSignal[]): string | undefined {
   const tokenDomainFrequency = new Map<string, number>();
   for (const signal of signals) {
-    const uniqueTokens = new Set([
-      ...signal.domainTokens.values(),
-      ...signal.keywords.values(),
-    ]);
+    const uniqueTokens = new Set([...signal.domainTokens.values(), ...signal.keywords.values()]);
     for (const token of uniqueTokens) {
-      tokenDomainFrequency.set(
-        token,
-        (tokenDomainFrequency.get(token) ?? 0) + 1,
-      );
+      tokenDomainFrequency.set(token, (tokenDomainFrequency.get(token) ?? 0) + 1);
     }
   }
 
@@ -253,9 +235,7 @@ function isBroadSearchTool(tool: ToolMetadata): boolean {
 function acceptsIdentifierLookup(tool: ToolMetadata): boolean {
   const properties = getInputSchemaProperties(tool);
   return properties.some((property) =>
-    splitIdentifierTokens(property).some((token) =>
-      IDENTIFIER_HINT_TOKENS.includes(token),
-    ),
+    splitIdentifierTokens(property).some((token) => IDENTIFIER_HINT_TOKENS.includes(token)),
   );
 }
 
@@ -320,11 +300,7 @@ export function scoreTools(input: {
   const domainFilters = input.includeDomains?.map((d) => normalizeDomain(d));
   const domainSignals = buildDomainSignals(input.tools);
   const intentDomain = inferIntentDomain(queryTokens, domainSignals);
-  const identifierLookupIntent = hasIdentifierLookupIntent(
-    input.query,
-    queryTokens,
-    input.tools,
-  );
+  const identifierLookupIntent = hasIdentifierLookupIntent(input.query, queryTokens, input.tools);
 
   return input.tools
     .filter(({ tool }) => {
@@ -352,9 +328,7 @@ export function scoreTools(input: {
         reasons.push(`verb match ${verbMatchCount}/${tool.verbs.length}`);
       }
 
-      const domainHit = [...queryTokens].some((token) =>
-        toolDomainTokens.has(token),
-      );
+      const domainHit = [...queryTokens].some((token) => toolDomainTokens.has(token));
       if (domainHit) {
         score += 0.35;
         reasons.push('domain match');
@@ -382,11 +356,7 @@ export function scoreTools(input: {
         reasons.push('identifier field match');
       }
 
-      if (
-        identifierLookupIntent &&
-        isBroadSearchTool(tool) &&
-        acceptsQueryOnly(tool)
-      ) {
+      if (identifierLookupIntent && isBroadSearchTool(tool) && acceptsQueryOnly(tool)) {
         score -= 0.55;
         reasons.push('identifier intent penalty for broad search');
       }

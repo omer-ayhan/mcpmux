@@ -15,7 +15,11 @@ export const RoutingSchema = z.object({
   topN: z.number().int().positive().default(3),
   minimumScore: z.number().min(-1).max(1).default(0.2),
   allowHighRisk: z.boolean().default(false),
-  cacheTtlMs: z.number().int().positive().default(45 * 60 * 1000),
+  cacheTtlMs: z
+    .number()
+    .int()
+    .positive()
+    .default(45 * 60 * 1000),
 });
 
 export const ConfigSchema = z.object({

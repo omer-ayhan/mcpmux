@@ -92,12 +92,7 @@ Point your MCP client to mcpmux as a stdio server.
   "mcpServers": {
     "mcpmux": {
       "command": "npx",
-      "args": [
-        "-y",
-        "mcpmux",
-        "--config",
-        "/absolute/path/to/gateway.config.json"
-      ]
+      "args": ["-y", "mcpmux", "--config", "/absolute/path/to/gateway.config.json"]
     }
   }
 }

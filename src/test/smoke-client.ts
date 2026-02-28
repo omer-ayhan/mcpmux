@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* eslint-disable no-console */
 
 import { writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -93,7 +92,11 @@ async function main(): Promise<void> {
     await client.connect(transport);
 
     const list = await client.listTools();
-    console.log('gateway_tools', configPath, list.tools.map((tool) => tool.name));
+    console.log(
+      'gateway_tools',
+      configPath,
+      list.tools.map((tool) => tool.name),
+    );
 
     const discover = await client.callTool({
       name: 'discover_tools',

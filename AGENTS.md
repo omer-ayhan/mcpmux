@@ -21,13 +21,13 @@ Codex Client → Gateway (MCP Server) → Upstream Servers (MCP Clients)
 
 ## Gateway Tools Exposed
 
-| Tool | Purpose |
-|------|---------|
-| `discover_tools` | Query-based tool discovery |
-| `call_discovered_tool` | Execute discovered tools |
-| `refresh_tool_catalog` | Reload upstream catalogs |
-| `gateway_stats` | Usage metrics |
-| `upstream_status` | Server connection status |
+| Tool                   | Purpose                    |
+| ---------------------- | -------------------------- |
+| `discover_tools`       | Query-based tool discovery |
+| `call_discovered_tool` | Execute discovered tools   |
+| `refresh_tool_catalog` | Reload upstream catalogs   |
+| `gateway_stats`        | Usage metrics              |
+| `upstream_status`      | Server connection status   |
 
 ## Key Modules
 
