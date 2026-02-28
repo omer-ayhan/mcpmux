@@ -1,6 +1,6 @@
 {
   "name": "mcpmux",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dynamic MCP multiplexer — one gateway, many upstream MCP servers. Reduces tool-schema token usage by ~97% via two-stage discovery.",
   "type": "module",
   "bin": {
@@ -44,6 +44,14 @@
   ],
   "license": "MIT",
   "author": "Omer Ayhan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/omer-ayhan/mcpmux.git"
+  },
+  "bugs": {
+    "url": "https://github.com/omer-ayhan/mcpmux/issues"
+  },
+  "homepage": "https://github.com/omer-ayhan/mcpmux#readme",
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.17.4",
     "js-tiktoken": "^1.0.21",
