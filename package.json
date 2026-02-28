@@ -1,6 +1,6 @@
 {
   "name": "mcpmux",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Dynamic MCP multiplexer — one gateway, many upstream MCP servers. Reduces tool-schema token usage by ~97% via two-stage discovery.",
   "type": "module",
   "bin": {
